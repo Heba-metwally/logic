@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div class="label">
+        <label for="name">Enter your name: </label>
+        <input type="text" placeholder="Your name: " id="name">
+    </div>
+    <div class="label">
+        <label for="age" id="age">Enter your age: </label>
+        <input type="number" placeholder="Your age: " min="1" size="25">
+    </div>
+    <div class="label">
+        <label for="gender">Select your Gender: </label>
+        <div class="radio">
+            <label class="gender">
+                <input type="radio" name="gender" value="man">
+                <img src="man.jpg" alt="Man" width="200" height="200">
+            </label>
+
+            <label class="gender">
+                <input type="radio" name="gender" value="woman">
+                <img src="woman.jpg" alt="Woman" width="200" height="200">
+            </label>
+        </div>
+    </div>
+    <div class="label">
+        <label for="color">Select your favourite color:  </label>
+        <select name="color" id="color">
+            <option value="Red">Red</option>
+            <option value="Green">Green</option>
+            <option value="Blue">Blue</option>
+        </select>
+    </div>
+    <input type="submit" value="register" id="submit">
+
+    <script>
+    const btn = document.getElementById('submit');
+
+    btn.addEventListener("click", function () {
+
+        let name = document.getElementById('name').value;
+        let color = document.getElementById('color').value;
+        let gender = document.querySelector('input[name="gender"]:checked');
+
+        if (name === "" || gender == null) {
+            alert("Please enter your name and choose your gender.");
+            return;
+        }
+        let image = "";
+
+        if (gender.value === "man") {
+            image = "man.jpg";
+        } else {
+            image = "woman.jpg";
+        }
+
+        document.body.innerHTML = `
+            <div id="center">
+            <img src="${image}" width="200"><br>
+            <h2 style="color:${color};">
+                Welcome 
+            </h2>
+            <h3> ${name}</h3>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>
